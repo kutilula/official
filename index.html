@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kutikula — маникюрный салон в Перми</title>
+<style>
+:root{--bg:#fffaf7;--card:#fff;--pink:#f4c6cf;--pink-d:#d98a9b;--beige:#f3e7df;--text:#3d3235;--muted:#8a7b7f;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,250,247,.92);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid var(--beige)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:24px;font-weight:700;letter-spacing:1px;color:var(--pink-d)}
+.nav nav a{margin-left:18px;font-size:15px;color:var(--muted)}
+.nav nav a:hover{color:var(--pink-d)}
+.btn{display:inline-block;background:var(--pink-d);color:#fff;padding:13px 28px;border-radius:30px;border:0;font-size:16px;cursor:pointer;transition:.2s;text-align:center}
+.btn:hover{background:#c9788a;transform:translateY(-1px)}
+.btn.line{background:#fff;color:var(--pink-d);border:2px solid var(--pink-d)}
+.hero{padding:80px 0;background:linear-gradient(135deg,#fde8ec,#fff5ee)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:44px;line-height:1.2;margin-bottom:16px}
+.hero p{color:var(--muted);margin-bottom:26px;font-size:18px}
+.hero .pic{height:340px;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 30% 30%,#fff,var(--pink));display:flex;align-items:center;justify-content:center;font-size:90px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:70px 0}
+h2{font-size:32px;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);margin-bottom:36px}
+h2.nosub{margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 6px 24px rgba(217,138,155,.12)}
+.card h3{margin-bottom:6px}
+.alt{background:var(--beige)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+.chip{border:2px solid var(--pink);background:#fff;color:var(--text);padding:8px 18px;border-radius:30px;font-size:15px;cursor:pointer;font-family:inherit}
+.chip.act{background:var(--pink-d);border-color:var(--pink-d);color:#fff}
+.cat{margin-bottom:36px}
+.cat-t{font-size:22px;margin-bottom:16px;color:var(--pink-d);padding-bottom:8px;border-bottom:2px solid var(--pink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
+.pcard{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 6px 24px rgba(217,138,155,.12)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.pn{font-weight:600;line-height:1.35}
+.pp{color:var(--pink-d);font-weight:700;white-space:nowrap}
+.pl{list-style:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--pink)}
+.pl li{position:relative;padding-left:20px;margin-bottom:6px;font-size:14px;color:#6b5d61;line-height:1.45}
+.pl li::before{content:"";position:absolute;left:4px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--pink-d)}
+.tag{display:inline-block;background:linear-gradient(135deg,#f0b429,#f7d774);color:#5a4200;font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;margin-top:8px}
+.masters{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:24px}
+.mb{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid transparent;border-radius:40px;padding:8px 18px 8px 8px;cursor:pointer;font-size:15px;box-shadow:0 4px 14px rgba(217,138,155,.12)}
+.mb.act{border-color:var(--pink-d);background:#fff0f3}
+.ava{width:42px;height:42px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:20px}
+.mb small{display:block;color:#b8860b;font-size:12px;line-height:1.2;font-weight:600}
+.mcard{text-align:center}.mcard .ava{width:72px;height:72px;font-size:34px;margin:0 auto 10px}
+.mgrid{max-width:600px;margin:0 auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 6px 24px rgba(217,138,155,.12)}
+th,td{padding:14px;text-align:center;border-bottom:1px solid var(--beige);white-space:nowrap}
+th{background:var(--pink);color:#5a3a42}
+td.free{color:#4f9a6b;cursor:pointer;font-weight:600}
+td.free:hover{background:#eef8f1}
+td.busy{color:#bbb;background:#faf6f6}
+.stars{color:#f0b429;letter-spacing:2px}
+.who{color:var(--muted);font-size:14px;margin-top:8px}
+form{max-width:520px;margin:0 auto;background:#fff;padding:28px;border-radius:var(--r);box-shadow:0 6px 24px rgba(217,138,155,.12)}
+label{display:block;margin:12px 0 4px;font-size:14px;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #e8d8d8;border-radius:12px;font-size:16px;background:#fffdfc;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+form .btn{width:100%;margin-top:20px}
+#ok,#err{display:none;margin-top:14px;text-align:center}
+#ok{color:#4f9a6b}#err{color:#c0392b}
+.hp{position:absolute;left:-9999px}
+.contacts{display:grid;grid-template-columns:1fr 1.4fr;gap:24px}
+.contacts iframe{width:100%;height:340px;border:0;border-radius:var(--r)}
+.contacts .card p{margin-top:6px}
+footer{text-align:center;padding:26px;color:var(--muted);font-size:14px;border-top:1px solid var(--beige)}
+@media(max-width:760px){.hero .wrap,.contacts{grid-template-columns:1fr}.hero h1{font-size:32px}.nav nav a{margin-left:9px;font-size:12px}.hero .pic{height:220px}.pgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Kutikula</a>
+<nav><a href="#services">Прайс</a><a href="#masters">Мастера</a><a href="#schedule">Запись</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1>Красивые ногти — без спешки и стресса</h1>
+<p>Маникюр, педикюр и дизайн в уютном салоне в Перми. Стерильные инструменты, качественные материалы, внимательные мастера.</p>
+<div class="hbtns"><a class="btn" href="#schedule">Записаться</a><a class="btn line" href="tel:+79124827043">Позвонить</a></div>
+</div>
+<div class="pic">💅</div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<h2 class="nosub">Прайс</h2>
+<div class="chips" id="chips"><button class="chip act" data-c="all">Все</button><button class="chip" data-c="manicure">Аппаратный маникюр</button><button class="chip" data-c="pedicure">Аппаратный педикюр</button><button class="chip" data-c="other">Без категории</button><button class="chip" data-c="extension">Наращивание ногтей</button></div>
+<div class="cat" data-c="manicure"><h3 class="cat-t">Аппаратный маникюр</h3><div class="pgrid"><div class="pcard"><div class="ph"><span class="pn">Комплекс «Medium»</span><span class="pp">1 900 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>ремонт мелких трещин</li><li>укрепление гелем</li><li>однотонное покрытие гель-лаком</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Light»</span><span class="pp">1 900 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>ремонт мелких трещин</li><li>выравнивание STRONG базой</li><li>однотонное покрытие гель-лаком</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Cat&#x27;s Eye» с укреплением гелем</span><span class="pp">2 200 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>ремонт мелких трещин</li><li>укрепление гелем</li><li>покрытие гель-лаком «кошачий глаз»</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Details» с укреплением гелем</span><span class="pp">2 100 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>ремонт мелких трещин</li><li>укрепление гелем</li><li>дизайн 2–4 ногтей</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Effect Glow» с укреплением гелем</span><span class="pp">2 200 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>ремонт мелких трещин</li><li>укрепление гелем</li><li>втирка</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «French manicure» с укреплением гелем</span><span class="pp">2 200 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>ремонт мелких трещин</li><li>укрепление гелем</li><li>французский маникюр (в том числе слайдерами)</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Natural nails»</span><span class="pp">1 600 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>комплимент: уход маслом/кремом</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Бондирование натуральных ногтей»</span><span class="pp">1 500 ₽</span></div><ul class="pl"><li>снятие покрытия (при наличии)</li><li>комбинированный маникюр</li><li>опил формы</li><li>нанесение бонда — специального кератина, который проникает в поверхностные слои ногтя и укрепляет его изнутри</li><li>комплимент: уход маслом/кремом</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Восстановление архитектуры»</span><span class="pp">2 400 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>восстановление архитектуры, достраивание углов</li><li>укрепление гелем</li><li>однотонное покрытие гель-лаком</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Мужской маникюр»</span><span class="pp">1 800 ₽</span></div></div><div class="pcard"><div class="ph"><span class="pn">Маникюр аппаратный (без снятия, без покрытия)</span><span class="pp">1 200 ₽</span></div><ul class="pl"><li>гигиенический маникюр</li><li>комбинированный маникюр</li><li>опил формы</li><li>комплимент: уход маслом/кремом</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Покрытие «французский маникюр»</span><span class="pp">300 ₽</span></div></div></div></div><div class="cat" data-c="pedicure"><h3 class="cat-t">Аппаратный педикюр</h3><div class="pgrid"><div class="pcard"><div class="ph"><span class="pn">Комплекс «SMART педикюр без покрытия»</span><span class="pp">2 200 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>обработка пальчиков</li><li>обработка стопы Smart дисками/колпачками</li><li>шлифовка по маслу</li><li>SPA со свечой</li><li>комплимент: уход пенкой/кремом</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «SMART педикюр с покрытием»</span><span class="pp">2 600 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>обработка пальчиков</li><li>покрытие однотон / несколько тонов</li><li>обработка стопы Smart дисками/колпачками</li><li>комплимент: SPA со свечой</li><li>уход пенкой/кремом</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Экспресс-педикюр без покрытия»</span><span class="pp">1 800 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>обработка пальчиков</li><li>комплимент: уход пенкой/кремом</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Экспресс-педикюр с покрытием»</span><span class="pp">2 200 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>обработка пальчиков</li><li>мелкий ремонт</li><li>покрытие однотон / несколько тонов</li></ul></div></div></div><div class="cat" data-c="other"><h3 class="cat-t">Без категории</h3><div class="pgrid"><div class="pcard"><div class="ph"><span class="pn">All inclusive Спецпредложение</span><span class="pp">3 800 ₽</span></div><ul class="pl"><li>маникюр с однотонным покрытием + экспресс-педикюр</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Ultra all inclusive Спецпредложение</span><span class="pp">4 100 ₽</span></div><ul class="pl"><li>маникюр с однотонным покрытием + педикюр с обработкой стопы</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Обработка больших пальчиков на ногах (зачистка)</span><span class="pp">500 ₽</span></div></div></div></div><div class="cat" data-c="extension"><h3 class="cat-t">Наращивание ногтей</h3><div class="pgrid"><div class="pcard"><div class="ph"><span class="pn">Комплекс «Коррекция моделирования»</span><span class="pp">2 100 ₽</span></div><ul class="pl"><li>снятие покрытия</li><li>комбинированный маникюр</li><li>опил формы</li><li>мелкий ремонт</li><li>укрепление гелем</li><li>однотонное покрытие</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Комплекс «Моделирование ногтей»</span><span class="pp">2 700 ₽</span></div><ul class="pl"><li>снятие имеющегося покрытия</li><li>комбинированный маникюр</li><li>наращивание ногтей на верхние формы</li><li>укрепление гелем</li><li>опил формы</li><li>однотонное покрытие</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Коррекция моделирования Extra длина</span><span class="pp">2 800 ₽</span></div><ul class="pl"><li>снятие имеющегося покрытия</li><li>комбинированный маникюр</li><li>наращивание ногтей extra длины на верхние формы</li><li>укрепление гелем</li><li>опил формы</li><li>однотонное покрытие</li></ul></div><div class="pcard"><div class="ph"><span class="pn">Моделирование ногтей Extra длина</span><span class="pp">3 500 ₽</span></div><ul class="pl"><li>снятие имеющегося покрытия</li><li>комбинированный маникюр</li><li>наращивание ногтей экстра длины на верхние формы</li><li>укрепление гелем</li><li>опил формы</li><li>однотонное покрытие</li></ul></div></div></div>
+</div></section>
+
+<section id="masters" class="alt"><div class="wrap">
+<h2>Наши мастера</h2><p class="sub">Топ-мастера салона</p>
+<div class="grid mgrid" id="mcards"></div>
+</div></section>
+
+<section id="schedule"><div class="wrap">
+<h2>Расписание мастеров</h2><p class="sub">Выберите мастера и нажмите на свободное время</p>
+<div class="masters" id="mtabs"></div>
+<div style="overflow-x:auto"><table id="tbl"></table></div>
+<p style="text-align:center;margin-top:24px" id="dikidiWrap"></p>
+</div></section>
+
+<section id="booking" class="alt"><div class="wrap">
+<h2>Онлайн-запись</h2><p class="sub">Администратор получит заявку и подтвердит запись</p>
+<form id="bf">
+<label>Мастер</label><select id="bm"></select>
+<label>Услуга</label>
+<select id="bs"><optgroup label="Аппаратный маникюр"><option>Комплекс «Medium» — 1 900 ₽</option><option>Комплекс «Light» — 1 900 ₽</option><option>Комплекс «Cat&#x27;s Eye» с укреплением гелем — 2 200 ₽</option><option>Комплекс «Details» с укреплением гелем — 2 100 ₽</option><option>Комплекс «Effect Glow» с укреплением гелем — 2 200 ₽</option><option>Комплекс «French manicure» с укреплением гелем — 2 200 ₽</option><option>Комплекс «Natural nails» — 1 600 ₽</option><option>Комплекс «Бондирование натуральных ногтей» — 1 500 ₽</option><option>Комплекс «Восстановление архитектуры» — 2 400 ₽</option><option>Комплекс «Мужской маникюр» — 1 800 ₽</option><option>Маникюр аппаратный (без снятия, без покрытия) — 1 200 ₽</option><option>Покрытие «французский маникюр» — 300 ₽</option></optgroup><optgroup label="Аппаратный педикюр"><option>Комплекс «SMART педикюр без покрытия» — 2 200 ₽</option><option>Комплекс «SMART педикюр с покрытием» — 2 600 ₽</option><option>Комплекс «Экспресс-педикюр без покрытия» — 1 800 ₽</option><option>Комплекс «Экспресс-педикюр с покрытием» — 2 200 ₽</option></optgroup><optgroup label="Без категории"><option>All inclusive Спецпредложение — 3 800 ₽</option><option>Ultra all inclusive Спецпредложение — 4 100 ₽</option><option>Обработка больших пальчиков на ногах (зачистка) — 500 ₽</option></optgroup><optgroup label="Наращивание ногтей"><option>Комплекс «Коррекция моделирования» — 2 100 ₽</option><option>Комплекс «Моделирование ногтей» — 2 700 ₽</option><option>Коррекция моделирования Extra длина — 2 800 ₽</option><option>Моделирование ногтей Extra длина — 3 500 ₽</option></optgroup></select>
+<label>Дата</label><input id="bd" type="date" required>
+<label>Время</label><select id="bt"></select>
+<label>Имя</label><input id="bn" required>
+<label>Телефон</label><input id="bp" type="tel" placeholder="+7 ___ ___ __ __" required>
+<label>Комментарий</label><textarea id="bc" rows="2"></textarea>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" id="bsub" type="submit">Записаться</button>
+<p id="ok">Спасибо! Заявка отправлена, администратор скоро свяжется с вами.</p>
+<p id="err">Не удалось отправить заявку. Позвоните нам: +7 912 482-70-43.</p>
+</form>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+<h2>Отзывы</h2><p class="sub">Что говорят наши клиенты</p>
+<div class="grid" id="revs"></div>
+<form id="rf" style="margin-top:30px">
+<h3 style="margin-bottom:6px">Оставить отзыв</h3>
+<label>Имя</label><input id="rn" maxlength="50" required>
+<label>Оценка</label><select id="rs"><option value="5">★★★★★ — 5</option><option value="4">★★★★ — 4</option><option value="3">★★★ — 3</option><option value="2">★★ — 2</option><option value="1">★ — 1</option></select>
+<label>Отзыв</label><textarea id="rt" rows="3" maxlength="600" required></textarea>
+<input id="rw" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+<button class="btn" type="submit">Отправить</button>
+<p id="rmsg" style="margin-top:10px"></p>
+</form>
+</div></section>
+<script>
+window.addEventListener('load',function(){
+  var base=(typeof API!=='undefined'&&API)||'';
+  var box=document.getElementById('revs');
+  var old=document.getElementById('rf');
+  var f=old.cloneNode(true);old.replaceWith(f);
+  var msg=f.querySelector('#rmsg');
+  function render(list){
+    box.innerHTML='';
+    if(!list.length){var p=document.createElement('p');p.className='sub';p.textContent='Пока нет отзывов — станьте первым!';box.appendChild(p);return;}
+    list.forEach(function(r){
+      var c=document.createElement('div');
+      c.style.cssText='background:#fff;border:1px solid #f0e4e8;border-radius:16px;padding:18px';
+      var h=document.createElement('b');h.textContent=r.name;
+      var s=document.createElement('div');s.style.cssText='color:#e0a030;margin:4px 0';
+      s.textContent='★'.repeat(r.stars)+'☆'.repeat(5-r.stars);
+      var t=document.createElement('p');t.textContent=r.text;
+      c.appendChild(h);c.appendChild(s);c.appendChild(t);box.appendChild(c);
+    });
+  }
+  function loadRevs(){
+    if(!base){render([]);return;}
+    fetch(base+'/reviews',{cache:'no-store'}).then(function(r){return r.json()}).then(render).catch(function(){render([])});
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!base){msg.textContent='Отправка временно недоступна.';return;}
+    var b=f.querySelector('button');b.disabled=true;msg.textContent='Отправляем…';
+    fetch(base+'/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:f.querySelector('#rn').value,stars:f.querySelector('#rs').value,text:f.querySelector('#rt').value,website:f.querySelector('#rw').value
+    })}).then(function(r){
+      if(r.ok){f.reset();msg.textContent='Спасибо! Отзыв появится на сайте после проверки.';}
+      else if(r.status===429){msg.textContent='Подождите минуту и попробуйте снова.';}
+      else{msg.textContent='Не удалось отправить. Проверьте поля.';}
+    }).catch(function(){msg.textContent='Ошибка сети. Попробуйте позже.';}).finally(function(){b.disabled=false;});
+  });
+  loadRevs();
+});
+</script>
+
+<section id="contacts" class="alt"><div class="wrap">
+<h2 class="nosub">Как нас найти</h2>
+<div class="contacts">
+<div class="card">
+<h3>Kutikula</h3>
+<p>📍 г. Пермь, ул. Седова, 7, офис 115</p>
+<p>📞 <a href="tel:+79124827043">+7 912 482-70-43</a></p>
+<p>🕒 Ежедневно 9:00–21:00</p>
+<a class="btn" style="margin-top:16px" href="tel:+79124827043">Позвонить</a>
+</div>
+<iframe loading="lazy" title="Карта" src="https://yandex.ru/map-widget/v1/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A1%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%2C%207&z=16"></iframe>
+</div></div></section>
+
+<footer>© Kutikula — маникюрный салон, Пермь · <a href="tel:+79124827043">+7 912 482-70-43</a></footer>
+
+<script>
+const FORM_ENDPOINT = "";
+const DIKIDI_URL = "";
+
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("act"));c.classList.add("act");
+ document.querySelectorAll(".cat").forEach(b=>b.style.display=(c.dataset.c==="all"||b.dataset.c===c.dataset.c)?"":"none");
+});
+
+const MASTERS=[
+ {id:"alena",name:"Алена",role:"Топ-мастер",ico:"👩",seed:2,off:[0]},
+ {id:"polina",name:"Полина",role:"Топ-мастер",ico:"👱‍♀️",seed:3,off:[1]}
+];
+const times=["9:00","11:00","13:00","15:00","17:00","19:00"];
+const names=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const days=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
+const iso=d=>{const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
+const busy=JSON.parse(localStorage.getItem("busy3")||"[]");
+let cur=MASTERS[0].id;
+const bt=document.getElementById("bt"),bd=document.getElementById("bd"),bm=document.getElementById("bm");
+times.forEach(t=>bt.innerHTML+=`<option>${t}</option>`);
+MASTERS.forEach(m=>bm.innerHTML+=`<option value="${m.id}">${m.name} — ${m.role}</option>`);
+bd.min=iso(new Date());
+document.getElementById("mcards").innerHTML=MASTERS.map(m=>`<div class="card mcard"><div class="ava">${m.ico}</div><h3>${m.name}</h3><span class="tag">★ ${m.role}</span></div>`).join("");
+if(DIKIDI_URL){document.getElementById("dikidiWrap").innerHTML=`<a class="btn line" target="_blank" rel="noopener" href="${DIKIDI_URL}">Записаться через DIKIDI</a>`}
+function status(m,di,ti,d,t){
+ if(m.off.includes(d.getDay()))return "off";
+ if(busy.includes(m.id+"|"+iso(d)+"|"+t))return "busy";
+ return ((di+1)*m.seed+ti*(m.seed+1))%4===0?"busy":"free";
+}
+function drawTabs(){
+ const el=document.getElementById("mtabs");
+ el.innerHTML=MASTERS.map(m=>`<div class="mb ${m.id===cur?"act":""}" data-m="${m.id}"><div class="ava">${m.ico}</div><div>${m.name}<small>★ ${m.role}</small></div></div>`).join("");
+ el.querySelectorAll(".mb").forEach(b=>b.onclick=()=>{cur=b.dataset.m;bm.value=cur;draw()});
+}
+function draw(){
+ drawTabs();
+ const m=MASTERS.find(x=>x.id===cur);
+ let h="<tr><th>Время</th>"+days.map(d=>`<th>${names[d.getDay()]}<br>${d.getDate()}.${String(d.getMonth()+1).padStart(2,"0")}</th>`).join("")+"</tr>";
+ times.forEach((t,ti)=>{h+=`<tr><td><b>${t}</b></td>`;
+  days.forEach((d,di)=>{const st=status(m,di,ti,d,t);
+   h+=st==="free"?`<td class="free" data-d="${iso(d)}" data-t="${t}">свободно</td>`:st==="off"?`<td class="busy">выходной</td>`:`<td class="busy">занято</td>`});
+  h+="</tr>"});
+ document.getElementById("tbl").innerHTML=h;
+ document.querySelectorAll("td.free").forEach(c=>c.onclick=()=>{bm.value=cur;bd.value=c.dataset.d;bt.value=c.dataset.t;location.hash="#booking"});
+}
+draw();
+
+const okEl=document.getElementById("ok"),errEl=document.getElementById("err"),sub=document.getElementById("bsub");
+document.getElementById("bf").onsubmit=async e=>{
+ e.preventDefault();
+ okEl.style.display=errEl.style.display="none";
+ if(document.getElementById("hp").value)return;
+ const m=MASTERS.find(x=>x.id===bm.value);
+ const d=new Date(bd.value+"T00:00:00");
+ const di=days.findIndex(x=>iso(x)===bd.value),ti=times.indexOf(bt.value);
+ if(di<0){alert("Запись доступна на ближайшие 7 дней");return}
+ if(status(m,di,ti,d,bt.value)!=="free"){alert("У мастера "+m.name+" это время недоступно. Выберите другое.");return}
+ const rec={master:m.name,service:bs.value,date:bd.value,time:bt.value,name:bn.value,phone:bp.value,comment:bc.value,
+  message:`Новая запись: ${bn.value}, ${bp.value}. Мастер: ${m.name}. Услуга: ${bs.value}. ${bd.value} ${bt.value}. ${bc.value}`};
+ if(!FORM_ENDPOINT){errEl.textContent="Приём заявок ещё не подключён. Позвоните нам: +7 912 482-70-43.";errEl.style.display="block";return}
+ sub.disabled=true;sub.textContent="Отправка...";
+ try{
+  const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(rec)});
+  if(!r.ok)throw new Error();
+  busy.push(m.id+"|"+bd.value+"|"+bt.value);localStorage.setItem("busy3",JSON.stringify(busy));
+  cur=m.id;draw();okEl.style.display="block";e.target.reset();
+ }catch(x){errEl.textContent="Не удалось отправить заявку. Позвоните нам: +7 912 482-70-43.";errEl.style.display="block"}
+ sub.disabled=false;sub.textContent="Записаться";
+};
+
+const base=[
+ {n:"Анна К.",s:5,t:"Очень уютно и чисто. Маникюр держится уже третью неделю!"},
+ {n:"Мария С.",s:5,t:"Лучший дизайн, который мне делали. Мастер — золото."},
+ {n:"Ольга П.",s:4,t:"Приятная атмосфера, удобная запись, цены адекватные."}
+];
+const saved=JSON.parse(localStorage.getItem("revs")||"[]");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawRevs(){
+ document.getElementById("revs").innerHTML=[...base,...saved].map(r=>`<div class="card"><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5-r.s)}</div><p>${esc(r.t)}</p><div class="who">— ${esc(r.n)}</div></div>`).join("");
+}
+document.getElementById("rf").onsubmit=e=>{
+ e.preventDefault();
+ saved.push({n:rn.value,s:+rs.value,t:rt.value});
+ localStorage.setItem("revs",JSON.stringify(saved));drawRevs();e.target.reset();
+};
+drawRevs();
+</script>
+</body>
+</html>
